@@ -354,6 +354,7 @@ export default class PQueue<QueueType extends Queue<RunFunction, EnqueueOptionsT
 			this.#strictTicks.push(now);
 		} else {
 			this.#intervalCount++;
+			globalThis.observe126?.("slot", this.#intervalCount, this.#intervalEnd);
 		}
 	}
 
@@ -573,9 +574,11 @@ export default class PQueue<QueueType extends Queue<RunFunction, EnqueueOptionsT
 		);
 
 		this.#intervalEnd = Date.now() + this.#interval;
+		globalThis.observe126?.("arm", this.#intervalCount, this.#intervalEnd);
 	}
 
 	#onInterval(): void {
+		globalThis.observe126?.("tick", this.#intervalCount, this.#intervalEnd);
 		// Non-strict mode uses interval timers and intervalCount
 		if (!this.#strict) {
 			// Only touch the recurring interval timer here. When resumed via a timeout instead, `#intervalId` is undefined and `#initializeIntervalIfNeeded` sets `#intervalEnd` right after.
@@ -589,6 +592,7 @@ export default class PQueue<QueueType extends Queue<RunFunction, EnqueueOptionsT
 			}
 
 			this.#intervalCount = this.#intervalCountAtWindowStart;
+			globalThis.observe126?.("reset", this.#intervalCount, this.#intervalEnd);
 		}
 
 		this.#processQueue();

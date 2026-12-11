@@ -1316,6 +1316,19 @@ test('intervalCap should be respected with high concurrency (issue #126)', async
 	});
 
 	const results: number[] = [];
+	const events = [];
+	const windows = [0];
+	let total = 0;
+	globalThis.observe126 = (kind, count, deadline) => {
+		if (kind === "slot") {
+			total++;
+			windows[windows.length - 1]++;
+			if (total !== 1 && total !== 1001) return;
+		}
+		events.push({kind, total, count, deadline, wall: Date.now(), mono: performance.now()});
+		if (kind === "reset") windows.push(0);
+	};
+	const monoStart = performance.now();
 	const startTime = Date.now();
 
 	// Add 5000 tasks that complete immediately
@@ -1330,6 +1343,8 @@ test('intervalCap should be respected with high concurrency (issue #126)', async
 
 	// Check that no more than intervalCap tasks started in the first interval
 	const firstInterval = results.filter(timestamp => timestamp < 1000);
+	console.log("TRACE126", JSON.stringify({startTime, monoStart, events, windows, firstSecond: firstInterval.length, callback1001: results[1000]}));
+	delete globalThis.observe126;
 	assert.ok(firstInterval.length <= 1000, `Expected ≤1000 tasks in first interval, got ${firstInterval.length}`);
 
 	// Check that tasks actually completed (basic sanity check)

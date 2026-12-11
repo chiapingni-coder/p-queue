@@ -1,22 +1,17 @@
-name: CI
+name: Issue 126 diagnostic
 on:
-  - push
-  - pull_request
+  push:
+    branches: [diagnostic/pr6-node26-issue126]
+permissions:
+  contents: read
 jobs:
-  test:
-    name: Node.js ${{ matrix.node-version }}
+  diagnostic:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node-version:
-          - 26
-          - 24
-          - 22
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: '26.13.1'
       - run: npm install
-      - run: npm test
+      - run: node --import=tsx/esm --test --test-name-pattern='^intervalCap should be respected with high concurrency [(]issue #126[)]$' test/advanced.ts
