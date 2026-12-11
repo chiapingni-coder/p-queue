@@ -14,4 +14,5 @@ jobs:
         with:
           node-version: '26.13.1'
       - run: npm install
-      - run: node --import=tsx/esm --test --test-name-pattern='^intervalCap should be respected with high concurrency [(]issue #126[)]$' test/advanced.ts
+      - run: |
+          node --import=tsx/esm --test --test-name-pattern='^intervalCap should be respected with high concurrency [(]issue #126[)]$' test/advanced.ts
