@@ -63,7 +63,25 @@
 	"xo": [
 		{
 			"ignores": [
-				"test/fixtures"
+				"test/fixtures",
+				".releasebridge/proof/executor/dependencies.mjs",
+				".releasebridge/proof/executor/docker-controller.mjs",
+				".releasebridge/proof/executor/identity.mjs",
+				".releasebridge/proof/executor/k5-consumption.mjs",
+				".releasebridge/proof/executor/manifest.mjs",
+				".releasebridge/proof/executor/mechanical.test.mjs",
+				".releasebridge/proof/executor/package.json",
+				".releasebridge/proof/executor/prepare-review.mjs",
+				".releasebridge/proof/executor/probe-cases.mjs",
+				".releasebridge/proof/executor/probe-cases.test.mjs",
+				".releasebridge/proof/executor/probe.mjs",
+				".releasebridge/proof/executor/process.mjs",
+				".releasebridge/proof/executor/review.test.mjs",
+				".releasebridge/proof/executor/sequence.mjs",
+				".releasebridge/proof/executor/source-reader.mjs",
+				".releasebridge/proof/kernel/proof/proof-runtime-v0.1.mjs",
+				".releasebridge/proof/pqueue257-adapter.mjs",
+				".releasebridge/proof/pqueue257-source-contract.mjs"
 			]
 		},
 		{
